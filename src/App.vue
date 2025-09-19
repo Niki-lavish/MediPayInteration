@@ -5,7 +5,7 @@
     <FeatureBanner />
     <SystemSimulator />
     <PaymentBanner />
-    <TechnicalSpecs />
+    <Specifications />
     <ContactUs />
     <Footer />
   </div>
@@ -17,7 +17,7 @@ import Hero from './components/Hero.vue';
 import FeatureBanner from './components/FeatureBanner.vue';
 import SystemSimulator from './components/SystemSimulator.vue';
 import PaymentBanner from './components/PaymentBanner.vue';
-import TechnicalSpecs from './components/TechnicalSpecs.vue';
+import Specifications from './components/Specifications.vue';
 import ContactUs from './components/ContactUs.vue';
 import Footer from './components/Footer.vue';
 
@@ -29,7 +29,7 @@ import Footer from './components/Footer.vue';
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
+  /* text-align: center; <--- THIS WAS THE CULPRIT */
   color: #2c3e50;
   background-color: #fff; /* Ensure a consistent white background */
 }

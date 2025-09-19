@@ -1,73 +1,67 @@
 <template>
-  <section class="payment-banner-section">
-    <div class="overlay"></div>
+  <div class="payment-banner">
     <div class="banner-content">
-      <h2>多元支付，一機搞定</h2>
-      <div class="divider"></div>
-      <p>現金｜電子支付｜掃碼支付</p>
+      <h1>多元支付方式</h1>
+      <h2>享受更貼「新」的服務</h2>
     </div>
-  </section>
+  </div>
 </template>
 
 <script setup>
+
 </script>
 
 <style scoped>
-.payment-banner-section {
+.payment-banner {
   position: relative;
-  background: url('../assets/payment-banner-bg.jpg') no-repeat center center/cover;
-  padding: 8rem 2rem; /* Increased padding */
+  height: 70vh; /* Increased from 60vh to 70vh */
+  background-image: url('../assets/payment-banner-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
   color: white;
 }
 
-.overlay {
+.payment-banner::before {
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 45, 80, 0.8); /* Darker, more sophisticated overlay */
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
 .banner-content {
   position: relative;
-  z-index: 2;
-  max-width: 900px; /* Increased max-width */
-  margin: 0 auto;
+  z-index: 1;
+  padding: 2rem;
+  border-top: 2px solid white;
+  border-bottom: 2px solid white;
+  display: inline-block;
 }
 
-h2 {
-  font-size: 3.2rem; /* Slightly larger font size */
-  font-weight: 800; /* Bolder font */
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+.banner-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
 }
 
-.divider {
-  width: 150px; /* Wider divider */
-  height: 3px;
-  background: #ffffff; /* White divider */
-  margin: 1.5rem auto;
-  border-radius: 2px;
-}
-
-p {
-  font-size: 1.4rem; /* Larger font size for subtitle */
-  font-weight: 400; /* Regular weight */
-  line-height: 1.7;
-  letter-spacing: 1px; /* Add some letter spacing */
+.banner-content h2 {
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0.5rem 0 0 0;
 }
 
 @media (max-width: 768px) {
-  .payment-banner-section {
-    padding: 6rem 2rem;
+  .banner-content h1 {
+    font-size: 2.2rem;
   }
-  h2 {
-    font-size: 2.6rem;
-  }
-  p {
-    font-size: 1.2rem;
+  .banner-content h2 {
+    font-size: 1.5rem;
   }
 }
 </style>
