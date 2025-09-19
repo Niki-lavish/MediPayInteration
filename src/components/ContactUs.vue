@@ -1,50 +1,52 @@
 <template>
   <section id="contact" class="contact-us-section">
-    <div class="form-container">
-      <div class="title-group">
-        <h2>聯絡我們</h2>
-        <p class="subtitle">CONTACT US</p>
-        <p class="description">請填寫以下資訊，我們的專員將盡快與您聯繫。</p>
-      </div>
-      <form @submit.prevent="submitForm">
-        <div class="form-group">
-          <label for="name">姓名 <span class="required">*</span></label>
-          <input type="text" id="name" v-model="form.name" placeholder="請輸入您的姓名" required>
+    <div class="container">
+      <div class="form-container">
+        <div class="title-group">
+          <h2>聯絡我們</h2>
+          <p class="subtitle">CONTACT US</p>
+          <p class="description">請填寫以下資訊，我們的專員將盡快與您聯繫。</p>
         </div>
-        <div class="form-group">
-          <label for="company">公司名稱 <span class="required">*</span></label>
-          <input type="text" id="company" v-model="form.company" placeholder="如適用，請輸入公司名稱">
-        </div>
-        <div class="form-group">
-          <label for="phone">聯絡電話 <span class="required">*</span></label>
-          <input type="tel" id="phone" v-model="form.phone" placeholder="請輸入您的聯絡電話" required>
-        </div>
-        <div class="form-group">
-          <label for="email">電子郵件 <span class="required">*</span></label>
-          <input type="email" id="email" v-model="form.email" placeholder="請輸入您的電子郵件地址" required>
-        </div>
-        <div class="form-group">
-          <label for="message">留言 <span class="required">*</span></label>
-          <textarea id="message" v-model="form.message" rows="5" placeholder="請簡述您的需求或問題"></textarea>
-        </div>
-        <div class="form-group-checkbox">
-          <label>如何得知我們？</label>
-          <div class="checkbox-options">
-            <label><input type="checkbox" v-model="form.howDidYouHear" value="網路搜尋"> 網路搜尋</label>
-            <label><input type="checkbox" v-model="form.howDidYouHear" value="社群媒體"> 社群媒體</label>
-            <label><input type="checkbox" v-model="form.howDidYouHear" value="朋友推薦"> 朋友推薦</label>
-            <label><input type="checkbox" v-model="form.howDidYouHear" value="展覽"> 展覽</label>
-            <label><input type="checkbox" v-model="form.howDidYouHear" value="其他"> 其他</label>
+        <form @submit.prevent="submitForm">
+          <div class="form-group">
+            <label for="name">姓名 <span class="required">*</span></label>
+            <input type="text" id="name" v-model="form.name" placeholder="請輸入您的姓名" required>
           </div>
-        </div>
-        <div class="form-group-checkbox privacy-policy">
-            <label>
-                <input type="checkbox" v-model="form.privacyPolicy" required>
-                我已閱讀並同意 <a href="#" target="_blank">隱私權政策</a> <span class="required">*</span>
-            </label>
-        </div>
-        <button type="submit" class="submit-btn">送出</button>
-      </form>
+          <div class="form-group">
+            <label for="company">公司名稱 <span class="required">*</span></label>
+            <input type="text" id="company" v-model="form.company" placeholder="如適用，請輸入公司名稱">
+          </div>
+          <div class="form-group">
+            <label for="phone">聯絡電話 <span class="required">*</span></label>
+            <input type="tel" id="phone" v-model="form.phone" placeholder="請輸入您的聯絡電話" required>
+          </div>
+          <div class="form-group">
+            <label for="email">電子郵件 <span class="required">*</span></label>
+            <input type="email" id="email" v-model="form.email" placeholder="請輸入您的電子郵件地址" required>
+          </div>
+          <div class="form-group">
+            <label for="message">留言 <span class="required">*</span></label>
+            <textarea id="message" v-model="form.message" rows="5" placeholder="請簡述您的需求或問題"></textarea>
+          </div>
+          <div class="form-group-checkbox">
+            <label>如何得知我們？</label>
+            <div class="checkbox-options">
+              <label><input type="checkbox" v-model="form.howDidYouHear" value="網路搜尋"> 網路搜尋</label>
+              <label><input type="checkbox" v-model="form.howDidYouHear" value="社群媒體"> 社群媒體</label>
+              <label><input type="checkbox" v-model="form.howDidYouHear" value="朋友推薦"> 朋友推薦</label>
+              <label><input type="checkbox" v-model="form.howDidYouHear" value="展覽"> 展覽</label>
+              <label><input type="checkbox" v-model="form.howDidYouHear" value="其他"> 其他</label>
+            </div>
+          </div>
+          <div class="form-group-checkbox privacy-policy">
+              <label>
+                  <input type="checkbox" v-model="form.privacyPolicy" required>
+                  我已閱讀並同意 <a href="#" target="_blank">隱私權政策</a> <span class="required">*</span>
+              </label>
+          </div>
+          <button type="submit" class="submit-btn">送出</button>
+        </form>
+      </div>
     </div>
   </section>
 </template>
@@ -84,7 +86,7 @@ const submitForm = () => {
   background-image: url('../assets/contact-us-bg.jpg');
   background-size: cover;
   background-position: center center;
-  padding: 8rem 2rem;
+  padding: 8rem 0; /* Horizontal padding is now handled by the container */
 }
 
 .contact-us-section::before {
@@ -97,13 +99,20 @@ const submitForm = () => {
   background: linear-gradient(to right, rgba(10, 25, 47, 0.95) 40%, rgba(10, 25, 47, 0.6) 100%);
 }
 
-.form-container {
+.container {
+  width: 100%;
+  max-width: 1140px; /* Standard max-width for content alignment */
+  margin: 0 auto;
+  padding: 0 2rem;
   position: relative;
   z-index: 2;
+}
+
+.form-container {
   max-width: 500px;
-  margin-left: 0; /* Keep form container to the left */
+  margin-left: 0; /* Aligns to the left of the container */
   margin-right: auto;
-  padding: 3rem; /* Unified padding */
+  padding: 3rem;
   background: rgba(1, 1, 1, 0.3);
   border-radius: 8px;
   backdrop-filter: blur(10px);
@@ -111,7 +120,7 @@ const submitForm = () => {
 
 .title-group {
   margin-bottom: 2.5rem;
-  text-align: left; /* Align text to the left */
+  text-align: left;
 }
 
 .title-group h2 {
@@ -147,7 +156,7 @@ const submitForm = () => {
   font-weight: 500;
   font-size: 0.9rem;
   color: #cdd8e4;
-  text-align: left; /* Align text to the left */
+  text-align: left;
 }
 
 .required {
@@ -158,7 +167,7 @@ input[type="text"],
 input[type="tel"],
 input[type="email"],
 textarea {
-  width: 100%; /* Full width */
+  width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid #4a5d75;
   background-color: rgba(255, 255, 255, 0.9);
@@ -166,12 +175,12 @@ textarea {
   color: #333;
   border-radius: 4px;
   transition: all 0.3s ease;
-  box-sizing: border-box; /* Added for consistent width */
+  box-sizing: border-box;
 }
 
 input::placeholder, textarea::placeholder {
     color: #6c757d;
-    text-align: left; /* Align placeholder to the left */
+    text-align: left;
 }
 
 input:focus, textarea:focus {
@@ -182,14 +191,14 @@ input:focus, textarea:focus {
 
 .form-group-checkbox {
     margin-bottom: 1.5rem;
-    text-align: left; /* Align text to the left */
+    text-align: left;
 }
 
 .checkbox-options {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    justify-content: flex-start; /* Align checkboxes to the left */
+    justify-content: flex-start;
     padding-top: 0.5rem;
 }
 
@@ -209,7 +218,7 @@ input:focus, textarea:focus {
 }
 
 .privacy-policy {
-    text-align: left; /* Align text to the left */
+    text-align: left;
 }
 
 .privacy-policy label {
@@ -230,7 +239,7 @@ input:focus, textarea:focus {
 }
 
 .submit-btn {
-  width: 100%; /* Full width */
+  width: 100%;
   padding: 1rem;
   background-color: #007bff;
   color: white;
@@ -241,7 +250,7 @@ input:focus, textarea:focus {
   cursor: pointer;
   transition: background-color 0.3s ease;
   margin-top: 1rem;
-  box-sizing: border-box; /* Added for consistent width */
+  box-sizing: border-box;
 }
 
 .submit-btn:hover {
@@ -252,9 +261,12 @@ input:focus, textarea:focus {
   .contact-us-section {
     padding: 4rem 1rem;
   }
+  .container {
+    padding: 0;
+  }
   .form-container {
     max-width: 100%;
-    margin: 0 auto; /* Center on mobile */
+    margin: 0 auto;
   }
 }
 
