@@ -3,38 +3,45 @@
     <div class="form-container">
       <div class="title-group">
         <h2>聯絡我們</h2>
+        <p class="subtitle">CONTACT US</p>
         <p class="description">請填寫以下資訊，我們的專員將盡快與您聯繫。</p>
       </div>
       <form @submit.prevent="submitForm">
         <div class="form-group">
-          <label for="service">服務項目</label>
-          <select id="service" v-model="form.service">
-            <option disabled value="">請選擇</option>
-            <option>現金解決方案</option>
-            <option>系統整合諮詢</option>
-            <option>硬體租賃</option>
-            <option>其他</option>
-          </select>
+          <label for="name">姓名 <span class="required">*</span></label>
+          <input type="text" id="name" v-model="form.name" placeholder="請輸入您的姓名" required>
         </div>
         <div class="form-group">
-          <label for="company">公司名稱</label>
-          <input type="text" id="company" v-model="form.company" placeholder="請輸入公司名稱">
+          <label for="company">公司名稱 <span class="required">*</span></label>
+          <input type="text" id="company" v-model="form.company" placeholder="如適用，請輸入公司名稱">
         </div>
         <div class="form-group">
-          <label for="contactPerson">聯絡人</label>
-          <input type="text" id="contactPerson" v-model="form.contactPerson" placeholder="請輸入您的姓名" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">聯絡電話</label>
+          <label for="phone">聯絡電話 <span class="required">*</span></label>
           <input type="tel" id="phone" v-model="form.phone" placeholder="請輸入您的聯絡電話" required>
         </div>
         <div class="form-group">
-          <label for="email">電子郵件</label>
+          <label for="email">電子郵件 <span class="required">*</span></label>
           <input type="email" id="email" v-model="form.email" placeholder="請輸入您的電子郵件地址" required>
         </div>
         <div class="form-group">
-          <label for="feedback">意見與回饋</label>
-          <textarea id="feedback" v-model="form.feedback" rows="4" placeholder="請簡述您的需求或問題"></textarea>
+          <label for="message">留言 <span class="required">*</span></label>
+          <textarea id="message" v-model="form.message" rows="5" placeholder="請簡述您的需求或問題"></textarea>
+        </div>
+        <div class="form-group-checkbox">
+          <label>如何得知我們？</label>
+          <div class="checkbox-options">
+            <label><input type="checkbox" v-model="form.howDidYouHear" value="網路搜尋"> 網路搜尋</label>
+            <label><input type="checkbox" v-model="form.howDidYouHear" value="社群媒體"> 社群媒體</label>
+            <label><input type="checkbox" v-model="form.howDidYouHear" value="朋友推薦"> 朋友推薦</label>
+            <label><input type="checkbox" v-model="form.howDidYouHear" value="展覽"> 展覽</label>
+            <label><input type="checkbox" v-model="form.howDidYouHear" value="其他"> 其他</label>
+          </div>
+        </div>
+        <div class="form-group-checkbox privacy-policy">
+            <label>
+                <input type="checkbox" v-model="form.privacyPolicy" required>
+                我已閱讀並同意 <a href="#" target="_blank">隱私權政策</a> <span class="required">*</span>
+            </label>
         </div>
         <button type="submit" class="submit-btn">送出</button>
       </form>
@@ -46,12 +53,13 @@
 import { ref } from 'vue';
 
 const form = ref({
-  service: '',
+  name: '',
   company: '',
-  contactPerson: '',
   phone: '',
   email: '',
-  feedback: '',
+  message: '',
+  howDidYouHear: [],
+  privacyPolicy: false
 });
 
 const submitForm = () => {
@@ -59,12 +67,13 @@ const submitForm = () => {
   alert('感謝您的填寫，我們將盡快與您聯繫！');
   // Reset form after submission
   form.value = {
-    service: '',
+    name: '',
     company: '',
-    contactPerson: '',
     phone: '',
     email: '',
-    feedback: '',
+    message: '',
+    howDidYouHear: [],
+    privacyPolicy: false
   };
 };
 </script>
@@ -91,10 +100,10 @@ const submitForm = () => {
 .form-container {
   position: relative;
   z-index: 2;
-  max-width: 600px;
-  margin-left: 0;
+  max-width: 500px;
+  margin-left: 0; /* Keep form container to the left */
   margin-right: auto;
-  padding: 3rem;
+  padding: 3rem; /* Unified padding */
   background: rgba(1, 1, 1, 0.3);
   border-radius: 8px;
   backdrop-filter: blur(10px);
@@ -102,74 +111,128 @@ const submitForm = () => {
 
 .title-group {
   margin-bottom: 2.5rem;
-  text-align: left;
+  text-align: left; /* Align text to the left */
 }
 
 .title-group h2 {
   font-size: 2.5rem;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 0.75rem;
+  margin: 0;
+}
+
+.title-group .subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #a0b4c8;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
 }
 
 .description {
   font-size: 1.1rem;
   color: #a0b4c8;
+  margin-bottom: 2rem;
 }
 
 .form-group {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
-.form-group label {
+.form-group label,
+.form-group-checkbox > label {
   display: block;
   margin-bottom: 0.75rem;
   font-weight: 500;
   font-size: 0.9rem;
   color: #cdd8e4;
+  text-align: left; /* Align text to the left */
+}
+
+.required {
+  color: #ff4d4d;
 }
 
 input[type="text"],
 input[type="tel"],
 input[type="email"],
-select,
 textarea {
-  width: 100%;
-  padding: 0.9rem 0.5rem;
-  border: none;
-  border-bottom: 2px solid #4a5d75;
-  background-color: transparent;
+  width: 100%; /* Full width */
+  padding: 0.9rem 1rem;
+  border: 1px solid #4a5d75;
+  background-color: rgba(255, 255, 255, 0.9);
   font-size: 1rem;
-  color: #ffffff;
-  transition: border-color 0.3s ease;
-}
-
-select {
-    background-color: #0A192F;
-    padding: 0.9rem;
-}
-
-input:-webkit-autofill, 
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 30px #0A192F inset !important;
-    -webkit-text-fill-color: #fff !important;
+  color: #333;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Added for consistent width */
 }
 
 input::placeholder, textarea::placeholder {
     color: #6c757d;
+    text-align: left; /* Align placeholder to the left */
 }
 
-input:focus, select:focus, textarea:focus {
+input:focus, textarea:focus {
     outline: none;
     border-color: #4dabf7;
+    box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.2);
+}
+
+.form-group-checkbox {
+    margin-bottom: 1.5rem;
+    text-align: left; /* Align text to the left */
+}
+
+.checkbox-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: flex-start; /* Align checkboxes to the left */
+    padding-top: 0.5rem;
+}
+
+.checkbox-options label {
+    display: flex;
+    align-items: center;
+    color: #cdd8e4;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.checkbox-options input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.5rem;
+}
+
+.privacy-policy {
+    text-align: left; /* Align text to the left */
+}
+
+.privacy-policy label {
+    display: flex;
+    align-items: center;
+}
+
+.privacy-policy input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+.privacy-policy a {
+    color: #4dabf7;
+    text-decoration: none;
+}
+.privacy-policy a:hover {
+    text-decoration: underline;
 }
 
 .submit-btn {
-  width: 100%;
+  width: 100%; /* Full width */
   padding: 1rem;
-  background-color: #00A99D;
+  background-color: #007bff;
   color: white;
   border: none;
   border-radius: 4px;
@@ -178,25 +241,21 @@ input:focus, select:focus, textarea:focus {
   cursor: pointer;
   transition: background-color 0.3s ease;
   margin-top: 1rem;
+  box-sizing: border-box; /* Added for consistent width */
 }
 
 .submit-btn:hover {
-  background-color: #00877A;
+  background-color: #0056b3;
 }
-
 
 @media (max-width: 768px) {
   .contact-us-section {
-    background-position: center;
     padding: 4rem 1rem;
-  }
-  .contact-us-section::before {
-    background: rgba(10, 25, 47, 0.95);
   }
   .form-container {
     max-width: 100%;
-    margin: 0 auto;
-    padding: 2rem;
+    margin: 0 auto; /* Center on mobile */
   }
 }
+
 </style>

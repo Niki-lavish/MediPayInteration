@@ -9,9 +9,10 @@
 
 <style scoped>
 footer {
-  background-color: #0A192F; /* Dark blue background */
+  /* background-color: #0A192F; */ /* Replaced with gradient */
+  background: linear-gradient(90deg, #0A192F 0%, #172a45 100%);
   color: #A0B4C8;      /* Light blue text */
-  padding: 2rem;
+  padding: 1.9rem 2rem; /* Reduced vertical padding */
   text-align: center;
   font-size: 0.9rem;
 }

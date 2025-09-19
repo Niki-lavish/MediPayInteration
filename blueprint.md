@@ -1,66 +1,109 @@
-# Blueprint: 多功能智慧繳費機專案
+# Project Blueprint
 
-## 專案總覽
+## Overview
 
-本專案旨在打造一個現代化、資訊豐富的單頁式響應式網頁（One-Page Website），用以展示「多功能智慧繳費機」的核心功能、硬體規格與服務優勢。網頁設計風格專業、視覺鮮明，旨在吸引潛在客戶（如醫療機構、停車場管理業者等）並提供清楚的產品資訊與聯絡管道。
+This project is a modern, single-page corporate website for "Harmonation Inc." (和訊股份有限公司). It features a clean, professional design with a dark theme, utilizing a blue and gold color palette. The application is built with Vue.js, Vite, and TypeScript, following modern front-end best practices. The user interface is designed to be responsive and visually appealing, with sections for a hero banner, services, about us, and a contact form.
 
----
+## Implemented Features & Design
 
-## 整體設計與風格
+This section documents all the styles, designs, and features implemented in the application from the initial version to the current version.
 
-*   **視覺風格**: 專業、現代、科技感。
-*   **主色調**: 以藍色系 (`#005A9E`) 為主，搭配深灰、白色與漸層色，營造穩定與信賴感。
-*   **字體**: 選用清晰易讀的無襯線字體。
-*   **版面**: 採用響應式設計，在桌面、平板與手機上都能提供良好的瀏覽體驗。大量使用高品質的產品圖片與圖示，增加視覺吸引力。
-*   **互動**: 頁面中的關鍵區塊使用平滑過渡效果，提升使用者體驗。
+### **Global Styles & Layout**
 
----
+*   **Framework:** Vue.js with Vite and TypeScript.
+*   **Primary Font:** `Inter`, with a fallback to `sans-serif`.
+*   **Body Background:** Dark blue (`#0A192F`).
+*   **Text Color:** Light grey (`#cdd8e4`) for general text.
+*   **Layout:** The main `App.vue` uses a standard layout with a Header, a main content area (`<router-view>`), and a Footer.
 
-## 已實現功能與設計
+### **1. Header Component (`src/components/Header.vue`)**
 
-### 1. 首頁英雄區塊 (`Hero.vue`)
+*   **Functionality:**
+    *   Displays the company logo and name "Harmonation".
+    *   Contains a navigation bar with links: "首頁", "我們的服務", "關於我們", "聯絡我們".
+    *   Includes a "Get a Quote" button.
+*   **Styling:**
+    *   **Background:** Transparent.
+    *   **Position:** Fixed at the top of the page (`position: fixed`) with a high `z-index` to stay above other content.
+    *   **Layout:** Uses Flexbox to space out the logo, navigation links, and the button.
+    *   **Logo:** Styled with a gold color (`#FFD700`).
+    *   **Navigation Links:** Light blue text (`#A0B4C8`) with a hover effect that turns them white.
+    *   **"Get a Quote" Button:** Gold background (`#FFD700`) with dark text, and a hover effect that darkens the gold.
+    *   **Responsiveness:** On smaller screens, the navigation links are hidden, preparing for a future mobile menu.
 
-*   **設計**:
-    *   佔據整個視窗高度（Full-height），營造強烈的視覺衝擊力。
-    *   背景使用 `src/assets/hero-background.jpg` 作為底圖，並覆蓋一層 `rgba(0, 0, 0, 0.5)` 的半透明黑色疊加層，以確保文字清晰可讀。
-    *   背景圖片具有一個從 `100%` 放大到 `110%` 的微妙動畫效果，為頁面增添動感。動畫時長為 `4` 秒，提供平緩優雅的視覺體驗。
+### **2. Hero Section (Home View - `src/views/Home.vue`)**
 
-*   **內容**:
-    *   主標題：「以人為本，提供最優質的服務」
-    *   副標題：「多功能自助繳費服務」及英文翻譯 "Harmonation Circulation Payment Kiosk"。
+*   **Functionality:**
+    *   Displays a prominent headline: "Harmonizing Your Digital World".
+    *   Includes a sub-headline and a brief introductory paragraph.
+    *   Features a primary Call-to-Action (CTA) button "探索我們的解決方案" and a secondary button "與我們聯絡".
+*   **Styling:**
+    *   **Layout:** Centered content, with significant padding to create a spacious feel.
+    *   **Typography:**
+        *   The main headline is large and bold.
+        *   Sub-headline and paragraph have distinct styling for hierarchy.
+    *   **Buttons:**
+        *   Primary button has a vibrant blue background.
+        *   Secondary button has a more subtle, outlined style.
+    *   **Animation:** A subtle particle animation (`vue-particles`) runs in the background to add a dynamic, techy feel. The particles are configured to be small, numerous, and interactive on hover.
 
-*   **數據統計**:
-    *   位於區塊的下半部，橫向排列「醫療機構」、「合作夥伴」、「銷售實績」三個關鍵數據亮點。
-    *   **數字動畫**: 每個數字都具有一個兩階段的載入動畫：
-        1.  **快速跳動階段 (250ms)**: 數字在 `0` 到最終值之間快速隨機跳動，營造活潑的載入感。
-        2.  **平滑計數階段**: 從 `0` 平滑增長至最終數值（醫療機構: 30+, 合作夥伴: 70+, 銷售實績: 150+），動畫時間各不相同，以創造錯落感。
+### **3. Services Section (`src/components/Services.vue`)**
 
-### 2. 特色標語區塊 (`FeatureBanner.vue`)
+*   **Functionality:**
+    *   Displays a grid of services offered by the company.
+    *   Each service is presented in a "card" with an icon, a title (e.g., "網頁設計與開發"), and a short description.
+*   **Styling:**
+    *   **Layout:** A responsive grid that adjusts the number of columns based on screen size.
+    *   **Cards:**
+        *   **Background:** A slightly lighter shade of the background blue (`#172a45`) with a subtle border.
+        *   **Hover Effect:** Cards have a "lift" effect on hover, with a growing border and a background color change.
+        *   **Icons:** Provided by an icon library, styled in the gold accent color.
+        *   **Typography:** Clear titles and descriptive text.
+    *   **Section Title:** A clear, centered title "我們的服務" to introduce the section.
 
-*   **設計**:
-    *   在 Hero Banner 下方，作為引導使用者向下滾動的視覺提示。
-    *   包含一個輕微上下跳動的向下箭頭，吸引使用者目光。
-    *   核心是一個橫跨整個頁面的漸層長條，顏色從淺青色 (`#93F9B9`) 過渡到淺藍色 (`#89CFF0`)。
+### **4. About Us Section (`src/components/AboutUs.vue`)**
 
-*   **內容**:
-    *   在漸層長條上，以白色粗體文字顯示產品的三大核心標語：「快速繳費・智慧管理・精準找零」。
+*   **Functionality:**
+    *   Provides information about the company's mission, vision, and values.
+    *   Features a section with an image on one side and text on the other.
+*   **Styling:**
+    *   **Layout:** A two-column layout on larger screens, which stacks vertically on mobile.
+    *   **Image:** A placeholder image is used, representing the company's team or office.
+    *   **Text:** Well-structured text with clear headings for "我們的使命" (Our Mission) and "我們的願景" (Our Vision).
 
-### 3. 核心功能展示區塊 (`CoreFeatures.vue`)
+### **5. Contact Us Section (`src/components/ContactUs.vue`)**
 
-*   **設計**:
-    *   採用圖文左右交錯的版面配置，逐一展示產品的四個核心功能。
-    *   **整體佈局**: 每個功能區塊皆為兩欄式網格 (two-column grid)，在垂直方向上堆疊，並有足夠的間距。
-    *   **交錯排列 (Alternating Layout)**:
-        *   奇數項目 (第一、三項)：文字內容在左，圖片在右。
-        *   偶數項目 (第二、四項)：圖片在左，文字內容在右。
-        *   這種排列方式創造了視覺上的動態感與節奏感，引導使用者順暢地閱讀所有功能點。
-    *   **內容結構**: 每個功能區塊都包含一個粗體的標題、一段詳細的功能說明文字，以及一張高品質的情境圖片。
-    *   **視覺元素**:
-        *   **圖片**: 圖片帶有圓角和精緻的陰影效果，使其在白色背景上顯得更為突出，增加了整體的質感與立體感。
+*   **Functionality:**
+    *   A comprehensive contact form for users to send inquiries.
+    *   Fields include: Name, Company Name, Phone, Email, Message.
+    *   Includes a checkbox group for "How did you hear about us?".
+    *   Requires acceptance of a privacy policy.
+*   **Styling:**
+    *   **Background:** A striking background image (`contact-us-bg.jpg`) with a dark, semi-transparent gradient overlay to ensure text readability. The gradient is stronger on the left side where the form is.
+    *   **Form Container:**
+        *   Positioned to the left side of the section.
+        *   Has a translucent, blurred background (`backdrop-filter: blur(10px)`).
+        *   **Padding:** `3rem` on all sides for uniform internal spacing.
+    *   **Form Fields:**
+        *   **Layout:** All labels and input fields are left-aligned.
+        *   **Width:** Input fields and the submit button have a `width: 100%` and `box-sizing: border-box` to ensure they are perfectly aligned and have the same width.
+        *   **Styling:** White background, dark text, and a blue focus highlight.
+    *   **Submit Button:** Blue background (`#007bff`) that darkens on hover.
 
-*   **內容**:
-    *   **四大功能點及說明**:
-        1.  **單次大量投入，效率再升級**: 為解決高人流環境下的繳費瓶頸，設備採用高容量現金模組，支援紙鈔一次投入達 30 張，硬幣達 50 枚。搭配ATM等級的辨識技術與智慧找零，可有效減少顧客等待時間、提升繳費效率，也讓後台現金管理更有彈性。
-        2.  **全向紙鈔辨識，自動導正不卡關**: 紙鈔辨識模組支援100、200、500、1,000、2,000元五種面額，不僅反應快速、辨識準確，更具備全向進鈔設計，與軌道自動導正，不需調整紙鈔方向也能順利存入。有效降低卡鈔與誤吞率，提升繳費過程穩定度。
-        3.  **條碼掃描支付，一站式完成繳費與列印**: 支援一維/二維條碼掃描功能，可直接掃描藥單或批價單上的條碼，即可自動讀取繳費資訊。系統將引導完成付款流程，並於付款後立即列印收據，省去人工核對與等候時間，提升院內作業效率。
-        4.  **支援掃描虛擬健保卡，繳費流程再進化**: 支援健保署推行之虛擬健保卡功能，民眾可直接出示手機內的 QR Code，由機台掃碼完成身分驗證與繳費程序。全程無需插卡或接觸實體卡片，提升院內自助操作效率，同時減少接觸風險，符合防疫需求。
+### **6. Footer Component (`src/components/Footer.vue`)**
+
+*   **Functionality:**
+    *   Displays copyright information and contact phone number.
+*   **Styling:**
+    *   **Background:** A horizontal linear gradient from dark blue (`#0A192F`) to a slightly lighter blue (`#172a45`), matching the site's overall theme.
+    *   **Text:** Light blue text (`#A0B4C8`).
+    *   **Layout:** Centered text with `1.9rem` of vertical padding.
+
+## Current Task: Create Project Blueprint
+
+This section outlines the plan for the *current* requested change.
+
+1.  **Confirm UI Adjustments:** Finalize all UI tweaks for the "Contact Us" form and the "Footer" with the user.
+2.  **Generate Blueprint File:** Create the `blueprint.md` file in the project's root directory.
+3.  **Document Project State:** Populate the blueprint with a comprehensive overview of the project and a detailed breakdown of all implemented components, features, and styling decisions.
+4.  **Inform User:** Notify the user about the creation and purpose of the `blueprint.md` file, establishing it as a single source of truth for the project's current state.

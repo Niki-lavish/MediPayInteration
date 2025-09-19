@@ -9,7 +9,7 @@
         <div class="spec-table-container">
           <h2>內建工業電腦</h2>
           <p class="subtitle">EMBEDDED INDUSTRIAL PC</p>
-          <table class="spec-table">
+          <table class="spec-table pc-specs-table">
             <tbody>
               <tr>
                 <th>電腦配置</th>
@@ -70,6 +70,9 @@
 
       <!-- Revolving Cash Module Section -->
       <div class="spec-section reverse">
+        <div class="spec-image">
+          <img src="../assets/tech-specs-cash-module.png" alt="Cash Module">
+        </div>
         <div class="spec-table-container">
           <h2>循環式現金模組</h2>
           <p class="subtitle">REVOLVING CASH MODULE</p>
@@ -84,8 +87,8 @@
             <tbody>
               <tr>
                 <th>最大容量</th>
-                <td data-label="紙鈔模組">850張 (收集鈔箱(450張)x1, 循環鈔箱(100張)x4)</td>
-                <td data-label="硬幣模組">約2500枚(10元) (溢流帶盒(1800枚)x1, 循環幣盒(110枚)x8)</td>
+                <td data-label="紙鈔模組">850張<br>收集鈔箱(450張)x1<br>循環鈔箱(100張)x4</td>
+                <td data-label="硬幣模組">約2500枚(10元)<br>溢流帶盒(1800枚)x1<br>循環幣盒(110枚)x8</td>
               </tr>
               <tr>
                 <th>入口容量</th>
@@ -119,9 +122,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-        <div class="spec-image">
-          <img src="../assets/tech-specs-cash-module.png" alt="Cash Module">
         </div>
       </div>
     </div>
@@ -212,6 +212,10 @@
   width: 30%;
 }
 
+.pc-specs-table th {
+  text-align: right;
+}
+
 .spec-table td {
   color: #555;
   line-height: 1.6;
@@ -231,6 +235,7 @@
   color: white;
   font-weight: 600;
   background-color: transparent; /* Override default th background */
+  text-align: center;
 }
 
 .three-col-table th:first-child {
@@ -239,8 +244,12 @@
 
 .three-col-table tbody th {
     background-color: #F8F9FC;
+    text-align: center;
 }
 
+.three-col-table td {
+    text-align: center;
+}
 
 @media (max-width: 1024px) {
   .spec-section {
