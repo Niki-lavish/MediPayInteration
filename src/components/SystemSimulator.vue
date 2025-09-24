@@ -51,6 +51,7 @@
     <div class="container">
       <h2>系統操作模擬</h2>
       <p>透過實際操作影片，快速了解我們的現金管理系統如何簡化您的日常作業。</p>
+      <img src="../assets/atm-monitor.png" alt="監視器" style="width: 35px; height: 35px; margin: 1rem auto 2rem auto; display: block;">
       <div class="video-container">
         <img src="../assets/simulator-bg.jpg" alt="System Simulator">
         <div class="play-button">
@@ -83,7 +84,7 @@
   font-size: 1.1rem;
   color: #555;
   max-width: 600px;
-  margin: 0 auto 3rem auto;
+  margin: 0 auto 1.5rem auto;
 }
 
 .video-container {
